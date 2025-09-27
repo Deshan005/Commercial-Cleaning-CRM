@@ -5,7 +5,7 @@ import Card from "@/components/UI/Card";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import type { Invoice, Client } from "@/lib/types";
 import jsPDF from "jspdf";
-//import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 
 export default function RevenueReportPage() {
   const [invoices] = useLocalStorage<Invoice[]>("invoices", []);
@@ -43,7 +43,7 @@ export default function RevenueReportPage() {
       `Rs. ${inv.amount.toLocaleString()}`,
     ]);
 
-    (doc as any).autoTable({
+    autoTable(doc, {
       head: [["Date", "Client", "Amount"]],
       body: rows,
       startY: 30,
@@ -60,7 +60,7 @@ export default function RevenueReportPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 p-4">
       <h1 className="text-2xl font-semibold">Revenue Reports</h1>
 
       <Card title="Generate Monthly Report">

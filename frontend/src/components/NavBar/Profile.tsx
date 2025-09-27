@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation"; // ✅ import router
 import Link from "next/link";
 
 const ProfilePanel = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("profile");
   const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter(); // ✅ initialize router
 
   const name = "John Doe";
   const email = "john@example.com";
@@ -20,6 +22,16 @@ const ProfilePanel = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // ✅ logout function
+  const handleLogout = () => {
+    // clear tokens / session storage if you use them
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // redirect to login page
+    router.push("/login");
+  };
 
   return (
     <div className="relative" ref={ref}>
@@ -54,10 +66,10 @@ const ProfilePanel = () => {
           {/* Navigation */}
           <nav className="space-y-2">
             {[
-              { key: "profile", label: "Profile", href:"/dashboard/settings/settings#profile" },
-              { key: "security", label: "Security", href:"/dashboard/settings/settings#security" },
-              { key: "notifications", label: "Notifications", href:"/dashboard/settings/settings#notifications" },
-              { key: "payment", label: "Payment", href:"/dashboard/settings/settings#payments" },
+              { key: "profile", label: "Profile", href: "/dashboard/settings/settings#profile" },
+              { key: "security", label: "Security", href: "/dashboard/settings/settings#security" },
+              { key: "notifications", label: "Notifications", href: "/dashboard/settings/settings#notifications" },
+              { key: "payment", label: "Payment", href: "/dashboard/settings/settings#payments" },
             ].map((item) => (
               <button
                 key={item.key}
@@ -75,7 +87,10 @@ const ProfilePanel = () => {
 
           {/* Footer */}
           <div>
-            <button className="w-full px-4 py-2 rounded-xl bg-btn outline text-white hover:bg-red-600 transition">
+            <button
+              onClick={handleLogout} // ✅ call logout
+              className="w-full px-4 py-2 rounded-xl bg-btn outline text-white hover:bg-red-600 transition"
+            >
               Logout
             </button>
           </div>

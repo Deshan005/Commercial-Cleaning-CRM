@@ -14,14 +14,10 @@ interface NavItem {
 }
 
 const navigation: NavItem[] = [
-  { title: "Dashboard Overview", icon: "dashboard", href: "/" },
-  {
-    title: "Clients",
-    icon: "people",
-    items: [
-      { title: "All Clients", href: "/dashboard/clients" },
-    ],
-  },
+  { title: "Dashboard Overview", icon: "dashboard", href: "/dashboard" },
+
+  { title: "Clients", icon: "people", href: "/dashboard/clients" },
+
   {
     title: "Jobs",
     icon: "work",
@@ -31,27 +27,16 @@ const navigation: NavItem[] = [
       { title: "Job Reports", href: "/dashboard/jobs/jobCompletion"}
     ],
   },
-  {
-    title: "Team",
-    icon: "people",
-    items: [
-      { title: "Team Members", href: "/dashboard/team" },
-    ],
-  },
-  {
-    title: "Invoices",
-    icon: "work",
-    items: [
-      { title: "All Invoices", href: "/dashboard/invoices" },
-    ],
-  },
+
+  {title: "Team",icon: "people",href: "/dashboard/team" },
+
+  {title: "Invoices",icon: "work", href: "/dashboard/invoices" },
+
   { title: "Settings", icon: "settings", href: "/dashboard/settings" },
-  {
-    title: "Revenue Reports", icon: "", href: "/dashboard/revenuereports"
-  },
-  {
-    title: "Ratings", icon: "star", href: "/dashboard/ratings"
-  }
+
+  {title: "Revenue Reports", icon: "", href: "/dashboard/revenuereports"},
+  
+  {title: "Ratings", icon: "star", href: "/dashboard/ratings"}
 ];
 
 const Icon = ({ name, className }: { name: string; className?: string }) => {

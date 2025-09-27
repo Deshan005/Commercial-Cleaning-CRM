@@ -122,14 +122,6 @@ body {
   display: none;
 }
 
-
-
-
-
-
-
-
-
 /* Buttons */
 .btn {
   @apply px-3 py-1.5 rounded-lg border text-sm transition-colors;
@@ -228,15 +220,6 @@ body {
   color: #ffffff;
 }
 
-
-
-
-
-
-
-
-
-
 .chat-scrollbar::-webkit-scrollbar {
   width: 8px; /* thin scrollbar */
 }
@@ -254,7 +237,6 @@ body {
   scrollbar-width: thin; /* Firefox */
   scrollbar-color: #313133 transparent;
 }
-
 
 /* job notes */
 
@@ -299,8 +281,6 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
 }
-
-
 
 /* HTML: <div class="loader"></div> */
 .loader {

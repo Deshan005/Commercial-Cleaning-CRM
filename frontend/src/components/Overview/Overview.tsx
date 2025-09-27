@@ -9,7 +9,7 @@ import NewCustomers from "@/components/NewCustomers";
 import Balance from "../UI/Balace";
 import RightPanel from "../RightPanel";
 import ProductView from "../ProductView";
-import OverviewSlider from "./OverViewSlider";
+// import OverviewSlider from "./OverViewSlider";
 
 const durations = [
     { id: 1, name: "Last 7 days" },
@@ -95,7 +95,7 @@ const Overview = ({}) => {
                     </div>
 
                     {/* Tab content */}
-                    <div className="pt-1">
+                    <div className="pt-1 w-full">
                         {activeTab === 1 && (
                             <NewCustomers className="p-2 md:p-3 lg:p-5" percentage={tabs[0].percent} />
                         )}
@@ -104,12 +104,12 @@ const Overview = ({}) => {
                 </div>
                 <div className="mt-4 md:mt-6 lg:mt-10">
                     <ProductView/>
-                    <OverviewSlider/>
+                    {/* <OverviewSlider/> */}
                 </div>
             </div>            
             
             {/* Right Panel - now stacks vertically on mobile */}
-            <div className="w-full lg:w-84">
+            <div className="lg:w-84">
                 <RightPanel />
             </div>
         </div>

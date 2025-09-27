@@ -176,59 +176,87 @@ export default function JobNotesPage() {
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
             />
           </div>
-
           <div className="md:col-span-2">
-            <label className="block text-sm font-medium mb-1">Add Photos (Optional)</label>
-            <div className="flex flex-col sm:flex-row gap-3 items-start">
-              <input
-                type="file"
-                accept="image/*"
-                className="w-full sm:flex-1"
-                multiple
-                onChange={handlePhotos}
-              />
-              {previews.length > 0 && (
-                <button 
-                  type="button"
-                  className="btn-danger text-xs px-3 py-2"
-                  onClick={() => {
-                    setPreviews([]);
-                    setForm({...form, photos: []});
-                  }}
+            <label className="block text-sm font-medium mb-3 text-primary">Add Photos (Optional)</label>
+            
+            {/* Upload area with icon */}
+            <div className="border-2 border-dashed border-color-secondary rounded-2xl p-4 mb-4 transition-colors hover:border-color-primary bg-surface2">
+              <div className="flex flex-col items-center justify-center py-4 text-center max-w-xs mx-auto">
+                <svg 
+                  className="w-12 h-12 mb-3 text-secondary" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24" 
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  Clear Photos
-                </button>
-              )}
-            </div>
-          </div>
-
-          {previews.length > 0 && (
-            <div className="md:col-span-2">
-              <p className="text-sm text-secondary mb-2">Photo Previews:</p>
-              <div className="flex flex-wrap gap-3">
-                {previews.map((src, idx) => (
-                  <div key={idx} className="relative group">
-                    <img
-                      src={src}
-                      alt="Preview"
-                      className="w-20 h-20 lg:w-24 lg:h-24 object-cover rounded-lg border shadow-sm"
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    strokeWidth="1.5" 
+                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                <p className="mb-2 text-sm text-secondary">Drag & drop images here or click to browse</p>
+                <div className="flex flex-col sm:flex-row gap-3 items-center justify-center w-full mt-2">
+                  <label className="cursor-pointer">
+                    <span className="btn-primary text-sm px-4 py-2 inline-block">Select Files</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      multiple
+                      onChange={handlePhotos}
                     />
+                  </label>
+                  {previews.length > 0 && (
                     <button 
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                      type="button"
+                      className="btn-danger text-xs px-3 py-2"
                       onClick={() => {
-                        const newPreviews = [...previews];
-                        newPreviews.splice(idx, 1);
-                        setPreviews(newPreviews);
-                        setForm({...form, photos: newPreviews});
+                        setPreviews([]);
+                        setForm({...form, photos: []});
                       }}
                     >
-                      ×
+                      Clear All
                     </button>
-                  </div>
-                ))}
+                  )}
+                </div>
               </div>
             </div>
-          )}
+
+            {/* Preview gallery */}
+            {previews.length > 0 && (
+              <div className="mb-4">
+                <h4 className="text-sm font-medium mb-3 text-primary">Photo Previews ({previews.length})</h4>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                  {previews.map((preview, index) => (
+                    <div key={index} className="relative group">
+                      <img 
+                        src={preview} 
+                        alt={`Preview ${index + 1}`} 
+                        className="w-full h-24 object-cover rounded-xl border border-color"
+                      />
+                      <button
+                        type="button"
+                        className="absolute -top-2 -right-2 bg-danger text-white rounded-full w-5 h-5 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity shadow-md"
+                        onClick={() => {
+                          const updatedPreviews = [...previews];
+                          updatedPreviews.splice(index, 1);
+                          setPreviews(updatedPreviews);
+                          
+                          const updatedPhotos = [...form.photos];
+                          updatedPhotos.splice(index, 1);
+                          setForm({...form, photos: updatedPhotos});
+                        }}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
           <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2">
             <button className="btn-primary w-full sm:w-auto" onClick={add}>

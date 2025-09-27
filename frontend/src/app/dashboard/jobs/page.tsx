@@ -18,6 +18,109 @@ function overlap(a: Job, b: Job) {
   );
 }
 
+// Calendar component
+function CalendarView({ jobs, clients, team }) {
+  const [currentDate, setCurrentDate] = useState(new Date());
+  
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  
+  // Get first day of month and total days
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  
+  // Create array of days in month
+  const days = [];
+  for (let i = 0; i < firstDay; i++) {
+    days.push(null); // Empty days before month starts
+  }
+  for (let i = 1; i <= daysInMonth; i++) {
+    days.push(i);
+  }
+  
+  // Navigate to previous month
+  const prevMonth = () => {
+    setCurrentDate(new Date(year, month - 1, 1));
+  };
+  
+  // Navigate to next month
+  const nextMonth = () => {
+    setCurrentDate(new Date(year, month + 1, 1));
+  };
+  
+  // Get jobs for a specific date
+  const getJobsForDate = (day) => {
+    if (!day) return [];
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    return jobs.filter(job => job.date === dateStr);
+  };
+  
+  // Get client name by ID
+  const clientName = (id) => clients.find((c) => c.id === id)?.name ?? 'Unknown';
+  
+  return (
+    <div className="calendar-view bg-surface2 rounded-lg shadow-theme p-4">
+      <div className="calendar-header flex justify-between items-center mb-4">
+        <button 
+          onClick={prevMonth}
+          className="p-2 rounded hover:bg-surface3 text-secondary"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h3 className="text-lg font-semibold text-primary">
+          {currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+        </h3>
+        <button 
+          onClick={nextMonth}
+          className="p-2 rounded hover:bg-surface3 text-secondary"
+        >
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+      
+      <div className="calendar-grid grid grid-cols-7 gap-2">
+        {/* Day headers */}
+        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
+          <div key={day} className="text-center font-medium text-sm py-2 text-secondary">
+            {day}
+          </div>
+        ))}
+        
+        {/* Calendar days */}
+        {days.map((day, index) => (
+          <div 
+            key={index} 
+            className={`min-h-24 p-1 border border-color rounded ${
+              !day ? 'bg-surface3' : 'hover:bg-surface3'
+            }`}
+          >
+            {day && (
+              <>
+                <div className="text-right text-sm font-medium mb-1 text-primary">{day}</div>
+                <div className="space-y-1">
+                  {getJobsForDate(day).map(job => (
+                    <div 
+                      key={job.id}
+                      className="text-xs p-1 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 truncate"
+                      title={`${job.title} - ${clientName(job.clientId)}`}
+                    >
+                      {job.title}
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function JobsPage() {
   const [clients] = useLocalStorage<Client[]>('clients', []);
   const [team] = useLocalStorage<Staff[]>('team', []);
@@ -27,6 +130,7 @@ export default function JobsPage() {
   const [error, setError] = useState<string>('');
   const [success, setSuccess] = useState<string>('');
   const [expandedDates, setExpandedDates] = useState<Record<string, boolean>>({});
+  const [showCalendar, setShowCalendar] = useState(false);
 
   const toggleDate = (date: string) => {
     setExpandedDates(prev => ({
@@ -210,6 +314,37 @@ export default function JobsPage() {
           )}
         </div>
       </Card>
+
+      {/* Calendar Toggle Button */}
+      <div className="flex justify-left">
+        <button 
+          onClick={() => setShowCalendar(!showCalendar)}
+          className="btn flex items-center gap-2"
+        >
+          {showCalendar ? (
+            <>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Hide Calendar View
+            </>
+          ) : (
+            <>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Show Calendar View
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Calendar View */}
+      {showCalendar && (
+        <Card title="Calendar View" className="p-6">
+          <CalendarView jobs={jobs} clients={clients} team={team} />
+        </Card>
+      )}
 
       {/* Schedule */}
       <Card title="Job Schedule" className="p-6">
